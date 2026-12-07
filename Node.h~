@@ -1,0 +1,15 @@
+/*
+  
+*/
+
+class Node{
+  Node* getNext() //get next Node pointer
+
+    Student* getStudent() //get student pointer
+
+    void setNext(Node*) //set the next pointer to the corresponding node pointer
+
+    Node(Student*) //constructor
+
+    ~Node() //destructor (10 points)
+    }
