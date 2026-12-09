@@ -2,6 +2,7 @@
 #define NODE_HEADER
 
 /*
+  Node class for a linked list
   
 */
 
@@ -12,7 +13,7 @@ class Student;
 class Node{
 public:
    //constructor
-  Node(Student*);
+  Node(Student* student);
 
   //destructor
   ~Node();
@@ -20,11 +21,21 @@ public:
   //get next Node pointer
   Node* getNext();
 
+  //set the next pointer to the corresponding node pointer
+  void setNext(Node* node);
+
+  // removes the node from the list
+  void remove();
+  
+  //Student list specific methods
+  
   //get student pointer
   Student* getStudent();
 
-  //set the next pointer to the corresponding node pointer
-  void setNext(Node*);
+  // look through the linked list to find, next is # of indexes forward/back to search (used for recursion). returns nullptr if nothing found
+  Node* search(int id,int index = 0);
+
+  
 private:
   // class variables
   Node* next = nullptr;
