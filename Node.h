@@ -33,7 +33,7 @@ public:
   Student* getStudent();
 
   //look through the linked list to find, next is # of indexes forward/back to search (used for recursion). returns nullptr if nothing found
-  Node* search(int id,int* index = nullptr);
+  Node* search(int id,int index = 0, bool searchAll = true);
 
   
 private:

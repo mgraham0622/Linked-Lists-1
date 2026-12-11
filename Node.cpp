@@ -45,30 +45,33 @@ Student* Node::getStudent(){
   return this->value;
 }
 
-Node* Node::search(int id, int* index){
+Node* Node::search(int id, int index, bool searchAll){
   Node* returnValue = this;
-  
-  if (index != nullptr){
-    if (&index != 0){
-      // goes through while loop, adds 1 if index is positive, subtracts 1 if index is negative.
-      //(index being zero should not happen) but if it did it would add 1) 
-      for (i = 0; i != &index; i += (&index >= 0) ? 1: -1){
+
+  if (!searchAll){
+    if (index > 0){
+      for (i = 0; i != index; i += 1){
 	if (returnValue->next != nullptr){
 	  returnValue = returnValue->next;
 	} else {
-	  i = &index;
+	  i = index;
 	  returnValue = nullptr;
 	}
       }
-    }else if (&index < 0){
-      
+    } else if (index < 0){
+      for (i = 0; i != index; i -= 1){
+	if (returnValue->previous != nullptr){
+	  returnValue = returnValue->previous;
+	} else {
+	  i = index;
+	  returnValue = nullptr;
+	}
+      }
     }
-    
-  } else {
-    if (this->value->id == id){
-      returnValue = this;
-    } else if (next != nullptr){
-      
+    if (returnValue != nullptr){
+      if (returnValue->id != id){
+	returnValue = nullptr;
+      }
     }
   }
 }
