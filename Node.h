@@ -1,4 +1,4 @@
-#ifnded NODE_HEADER
+#ifndef NODE_HEADER
 #define NODE_HEADER
 
 /*
@@ -45,6 +45,6 @@ private:
   Node* next = nullptr;
   Student* value = nullptr;
   Node* previous = nullptr;
-}
+};
   
 #endif
