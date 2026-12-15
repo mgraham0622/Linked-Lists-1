@@ -1,0 +1,6 @@
+#ifndef STUDENT_HEADER
+#define STUDENT_HEADER
+class Student{
+  
+}
+#endif

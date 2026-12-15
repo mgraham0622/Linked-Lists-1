@@ -24,6 +24,9 @@ public:
   //set the next pointer to the corresponding node pointer
   void setNext(Node* node);
 
+  //add the passed in node to the end of the list
+  void add(Node* node);
+  
   // removes the node from the list
   void remove();
   

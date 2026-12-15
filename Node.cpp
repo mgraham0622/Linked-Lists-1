@@ -31,6 +31,15 @@ void Node::setNext(Node* node){
     this->next = node;
   }
 }
+void Node::add(Node* node){
+  Node* end = this;
+  if (end->next == nullptr){
+    while(end->next != nullptr){
+      end = end->next;
+    }
+  }
+  end->next = node;
+}
 void Node::remove(Node* node){
   if (this->previous != nullptr){
     this->previous->next = nullptr;
