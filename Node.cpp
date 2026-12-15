@@ -45,33 +45,27 @@ Student* Node::getStudent(){
   return this->value;
 }
 
-Node* Node::search(int id, int index, bool searchAll){
-  Node* returnValue = this;
-
-  if (!searchAll){
-    if (index > 0){
-      for (i = 0; i != index; i += 1){
-	if (returnValue->next != nullptr){
-	  returnValue = returnValue->next;
-	} else {
-	  i = index;
-	  returnValue = nullptr;
-	}
-      }
-    } else if (index < 0){
-      for (i = 0; i != index; i -= 1){
-	if (returnValue->previous != nullptr){
-	  returnValue = returnValue->previous;
-	} else {
-	  i = index;
-	  returnValue = nullptr;
-	}
+Node* Node::search(int id){
+  Node* searchedValue = this;
+  returnValue = nullptr;
+  if (this->value->id == id){
+    returnValue = this;
+  } else {
+    while(searchedValue->previous != nullptr){
+      searchedValue = searchedValue->previous;
+      if (searchedValue->value->id == id){
+	returnValue = searchedValue;
       }
     }
     if (returnValue != nullptr){
-      if (returnValue->id != id){
-	returnValue = nullptr;
+      searchedValue = this;
+      while(searchedValue->next != nullptr){
+	searchedValue = searchedValue->next;
+	if (searchedValue->value->id == id){
+	  returnValue = searchedValue;
+	}
       }
     }
   }
+  return returnValue;
 }

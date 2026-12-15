@@ -32,8 +32,9 @@ public:
   //get student pointer
   Student* getStudent();
 
-  //look through the linked list to find, next is # of indexes forward/back to search (used for recursion). returns nullptr if nothing found
-  Node* search(int id,int index = 0, bool searchAll = true);
+  //look through the linked list to find node with a student with id number id, returns nullptr if nothing found
+  // may have to make a friend function of student if student.id is not public
+  Node* search(int id);
 
   
 private:
