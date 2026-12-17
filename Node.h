@@ -2,8 +2,11 @@
 #define NODE_HEADER
 
 /*
-  Node class for a linked list
-  
+  Header for a Node class for a linked list
+
+  Created by: Matthew Graham
+
+  Last worked on: 12/17/28
 */
 
 // predefinition of student class
@@ -21,8 +24,14 @@ public:
   //get next Node pointer
   Node* getNext();
 
-  //set the next pointer to the corresponding node pointer
+  //get previous Node pointer
+  Node* getPrevious();
+
+  //set the next pointer to the passed in node pointer
   void setNext(Node* node);
+
+  //set the previous pointer to the passed in node pointer
+  void setPrevious(Node* node);
 
   //add the passed in node to the end of the list
   void add(Node* node);
